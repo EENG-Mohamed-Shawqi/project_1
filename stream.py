@@ -85,6 +85,8 @@ elif st.session_state.page == "random":
 
     if st.button("Give me a recipe!"):
         result = rm.randomizer()
+        
+
         if result is None:
             st.error("No recipes file found yet. Add a recipe first.")
         else:

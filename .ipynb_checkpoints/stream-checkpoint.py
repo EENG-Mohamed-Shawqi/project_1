@@ -78,19 +78,21 @@ elif st.session_state.page == "view":
     else:
         st.dataframe(df, use_container_width=True)
 
-# ---------------- Random recipe ----------------
+# Random recipe
 elif st.session_state.page == "random":
     st.button("⬅ Back to menu", on_click=go_to, args=("home",))
     st.header("Random recipe suggestion")
 
     if st.button("Give me a recipe!"):
         result = rm.randomizer()
+        
+
         if result is None:
             st.error("No recipes file found yet. Add a recipe first.")
         else:
             st.dataframe(result, use_container_width=True)
 
-# ---------------- Exit ----------------
+# Exit 
 elif st.session_state.page == "exit":
     st.title(":wave: Thanks for using Recipe Manager!")
     st.write("You can close this tab now.")

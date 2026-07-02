@@ -86,7 +86,10 @@ def find_by_ingredient(ingredient):
 
 
 def display_menu():
-    """Display the main menu options."""
+    """
+    Mohamed Shawqi
+    Display the main menu options.
+    """
     print("\n=== Recipe Manager===")
     print("1. Add a new recipe to the collection")
     print("2. Search for recipes by ingredient")
@@ -96,6 +99,11 @@ def display_menu():
     return int(input("Enter your choice (1-5): "))
 
 def main():
+    """
+    Mohamed Shawqi
+    this function calls the display menu function
+    to redirected to the choosen number
+    """
 
     while True:
         choice = display_menu()

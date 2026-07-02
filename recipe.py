@@ -148,7 +148,9 @@ def search_by_ingredient():
 
 def display_menu():
     """
-    Display the main menu options.
+    Mohamed Shawqi
+    Display the main menu options
+    and let the user to input the choosen feature
     """
     print("\n=== Recipe Manager===")
     print("1. Add a new recipe to the collection")
@@ -159,6 +161,11 @@ def display_menu():
     return int(input("Enter your choice (1-5): "))
 
 def main():
+    """
+    Mohamed Shawqi
+    this function calls the display menu function
+    to redirected to the choosen number
+    """
 
     while True:
         choice = display_menu()
