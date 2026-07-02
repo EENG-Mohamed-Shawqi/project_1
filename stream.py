@@ -1,3 +1,8 @@
+"""
+Three of us Mohamed, Ali Alsaeed and Ali Hussain
+worked on the streamlit file
+"""
+
 import streamlit as st
 import recipe_st as rm
 
@@ -8,6 +13,10 @@ if "page" not in st.session_state:
     st.session_state.page = "home"
 
 def go_to(page_name):
+    """"
+    Ali Alsaeed
+    this function is to redirect the page
+    """"
     st.session_state.page = page_name
 
 # Home page
