@@ -1,4 +1,6 @@
 """
+This is the streamlit file where functions will be called from
+the functions file under name of recipe_st.py
 Three of us Mohamed, Ali Alsaeed and Ali Hussain
 worked on the streamlit file
 """
@@ -13,17 +15,19 @@ if "page" not in st.session_state:
     st.session_state.page = "home"
 
 def go_to(page_name):
-    """"
+    """
     Ali Alsaeed
     this function is to redirect the page
-    """"
+    """
     st.session_state.page = page_name
 
 # Home page
 if st.session_state.page == "home":
     st.title(" Recipe Manager 👨‍🍳")
     st.write("Welcome!")
-    st.write("Choose an option:")
+    st.write("Choose an option ➘ˎˊ˗:")
+
+#Buttons of the features and redirecting the page
 
     st.button(" Add a new recipe", on_click=go_to, args=("add",), use_container_width=True)
     st.button(" Search by ingredient", on_click=go_to, args=("search",), use_container_width=True)
@@ -46,12 +50,12 @@ elif st.session_state.page == "add":
         difficulty = st.selectbox("Difficulty", ["Easy", "Medium", "Hard"])
 
         submitted = st.form_submit_button("Save recipe")
-
+#saving the added recipe by calling the function in recipe_st.py and checking the required inputs
     if submitted:
         if not recipe_name.strip() or not ingredients.strip() or not instruction.strip():
             st.error("Check if the recipe name, ingredients and instructions are filled!")
         else:
-            rm.save_new_recipe(category, recipe_name, ingredients, int(preptime), instruction, difficulty)
+            rm.add_new_recipe(category, recipe_name, ingredients, int(preptime), instruction, difficulty)
             st.success(f"'{recipe_name}' has been saved!")
 
 #Search by ingredient
@@ -64,8 +68,9 @@ elif st.session_state.page == "search":
     if st.button("Search"):
         if not ingredient.strip():
             st.warning("Please enter an ingredient.")
+            #searching for the ingrediant by calling the function from recipe_st.py and checking the validty/status of the file
         else:
-            results = rm.find_by_ingredient(ingredient)
+            results = rm.search_by_ingredient(ingredient)
             if results is None:
                 st.error("No recipes file found yet. Add a recipe first.")
             elif results.empty:
@@ -78,7 +83,7 @@ elif st.session_state.page == "search":
 elif st.session_state.page == "view":
     st.button("⬅ Back to menu", on_click=go_to, args=("home",))
     st.header("All recipes 📖")
-
+#calling the view_all function from recipe_st.py and checking the validty of the file
     df = rm.view_all()
     if df is None:
         st.error("No recipes file found yet. Add a recipe first.")
@@ -93,9 +98,10 @@ elif st.session_state.page == "random":
     st.header("Random recipe suggestion")
 
     if st.button("Give me a recipe!"):
+        #calling the randomizer function from recipe_st.py
         result = rm.randomizer()
         
-
+#checking if any file exist
         if result is None:
             st.error("No recipes file found yet. Add a recipe first.")
         else:
@@ -103,6 +109,6 @@ elif st.session_state.page == "random":
 
 # Exit 
 elif st.session_state.page == "exit":
-    st.title(":wave: Thanks for using Recipe Manager!")
+    st.title("Thanks for using Recipe Manager!")
     st.write("You can close this tab now.")
     st.button("⬅ Back to menu", on_click=go_to, args=("home",))
