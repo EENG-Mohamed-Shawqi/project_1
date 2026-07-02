@@ -147,7 +147,9 @@ def search_by_ingredient():
 
 
 def display_menu():
-    """Display the main menu options."""
+    """
+    Display the main menu options.
+    """
     print("\n=== Recipe Manager===")
     print("1. Add a new recipe to the collection")
     print("2. Search for recipes by ingredient")
