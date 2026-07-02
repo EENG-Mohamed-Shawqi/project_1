@@ -1,3 +1,7 @@
+"""
+This file for the functions to combine it with seprated streamlit file 
+"""
+
 import pandas as pd
 import os
 import random
@@ -8,7 +12,7 @@ def check_ex(df_recipes):
     """
     By Mohamed Shawqi
     This function is to check whether the file exist
-    to avoid re-writing the columns file while adding a new recipe
+    to avoid re-writing file while adding a new recipe
     """
 
     if os.path.exists(recipes):
@@ -19,7 +23,7 @@ def check_ex(df_recipes):
         print('recipies file has been created!')
 
 
-def save_new_recipe(category, recipe_name, ingredients, preptime, instruction, Difficulty):
+def add_new_recipe(category, recipe_name, ingredients, preptime, instruction, Difficulty):
     """
     By Mohamed Shawqi
     This function is to take variable values from streamlit
@@ -38,6 +42,7 @@ def save_new_recipe(category, recipe_name, ingredients, preptime, instruction, D
                    'Difficulty': Difficulty.lower()}]
 
     df_new_recipe = pd.DataFrame(new_recipe)
+    #checking the file status to decide for apending or writing
     check_ex(df_new_recipe)
 
 
@@ -67,7 +72,7 @@ def randomizer():
     return df.iloc[[random_index]]
 
 
-def find_by_ingredient(ingredient):
+def search_by_ingredient(ingredient):
     """
  By Ali Hussain this function is to
     search for an recipe by the ingredient

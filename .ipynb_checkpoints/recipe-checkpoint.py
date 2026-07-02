@@ -1,3 +1,7 @@
+"""
+This file for the app functionality inside the notebook only
+"""
+
 import pandas as pd
 import os
 import random

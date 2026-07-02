@@ -5,3 +5,4 @@ dinner,shawrma,"['rice', 'chicken/meat', 'garlic']",15,none,medium
 dessert,cake,"['flower', 'water', 'egg', 'oil', 'sugar']",40,none,medium
 dessert,donut,"['sugar', 'dough', 'froasting']",20,none,easy
 dinner,burger,"['meat', 'bread', 'mayo']",15,none,medium
+lunch,salona,"['meat/chicken', 'salt', 'water', 'tomato paste', 'garlic', 'vegetables']",90,mix the ingredents in the pot,hard
